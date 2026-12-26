@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Checkout Desk · Which time can you promise?</title>
+<meta name="description" content="An interactive Knolo desk exercise. Test a late checkout request against a dated policy and four localized drafts.">
+<style>*{box-sizing:border-box}
+:root{--ink:#173938;--paper:#f6f4ed;--line:#ced5cc;--muted:#526560;--pop:#ce4c26;--accent:#09635b;--pale:#e1efe6;--serif:Georgia,"Times New Roman",serif;--mono:"Cascadia Code",Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1120px,92%);margin:auto}
+header,footer,.wordmark,.sub,.moment,.answer,.sectionHead,.toggle,.entry,#stops,#ledger{display:flex;align-items:center;gap:12px}
+header,footer,.moment,.answer,.sectionHead{justify-content:space-between}
+header,footer{padding:20px 0;flex-wrap:wrap;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+.wordmark{font-size:21px;font-weight:700;letter-spacing:-.7px}
+.wordmark svg{color:var(--pop)}
+.lede,.grid{display:grid;gap:22px}
+.lede{grid-template-columns:1.35fr 1fr;align-items:end;padding:55px 0 48px}
+.lede p{max-width:36ch;font-size:21px;line-height:1.4;margin:0 0 12px;letter-spacing:-.3px}
+.eyebrow,.caps,.sub b{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{color:var(--accent)}
+h1{font:normal clamp(54px,6.6vw,90px)/.98 var(--serif);letter-spacing:-.048em;margin:13px 0 0}
+i{color:#b54020}
+h2{font-size:clamp(19px,2.1vw,25px);letter-spacing:-.65px;line-height:1.18;margin:0}
+.grid{grid-template-columns:.92fr 1.08fr}
+.grid>div,.copies>div,.receipts,.proof{min-width:0}
+.panel{background:#fffefa;border:1px solid var(--line);padding:clamp(20px,3vw,34px);border-radius:18px}
+.sub b{color:var(--accent);border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;width:34px;flex-shrink:0;height:34px;letter-spacing:0}
+.field{margin:23px 0 20px;display:block}
+.field,.moment label,.toggle{font-weight:600;font-size:15px}
+select,button{font:inherit;background:#fff;color:var(--ink);border:1px solid #839e93;border-radius:8px;cursor:pointer}
+select{display:block;width:100%;min-height:46px;padding:8px 9px;margin-top:7px}
+input{accent-color:var(--accent);cursor:pointer}
+:focus-visible{outline:3px solid #ec862e;outline-offset:4px}
+#clock{font:700 23px var(--mono);font-variant-numeric:tabular-nums}
+#minute{box-sizing:border-box;width:100%;height:34px;margin:0 0 4px}
+#stops,#ledger{flex-wrap:wrap;gap:7px}
+button{font-size:14px;padding:8px 13px;min-height:40px}
+button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+button:hover{box-shadow:0 0 0 2px var(--line)}
+#summary,.minor,small,footer{font-size:14px;color:var(--muted)}
+#summary{border-top:1px dashed var(--line);margin-top:22px;padding-top:16px}
+.result{color:#f8fcf6;background:#0f403e;border-color:#0f403e}
+.result .sub b,.result .caps{color:#a8e4c9}
+.answer{padding:34px 0 22px;align-items:end;border-bottom:1px solid #577d73;flex-wrap:wrap}
+#promise{font:normal clamp(61px,7vw,92px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#key{background:#fbdf9c;color:#293c33;font-weight:600;max-width:164px;padding:9px 15px;border-radius:9px}
+#basis{margin:17px 0}
+#ledger span{background:#215451;color:#e8ffef;font:14px var(--mono);padding:7px 11px;border-radius:6px}
+details{margin-top:20px;font-size:14px}
+summary{cursor:pointer;font-weight:600;min-height:26px}
+ul{margin:10px 0;padding-left:18px}
+.proof{margin-top:22px}
+.sectionHead{gap:24px}
+.sectionHead p{max-width:65ch;margin:12px 0 0;color:var(--muted)}
+.toggle{cursor:pointer;flex-shrink:0;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.toggle input{width:21px;height:21px;margin:0;flex-shrink:0}
+#diff{background:var(--pale);padding:12px 16px;margin:22px 0 14px;border-radius:9px;font-weight:600}
+#diff.warn,.line.flag{color:#842c17;background:#ffead8}
+.copies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.copies>div{padding:19px;border:1px solid var(--line);border-radius:10px}
+.copies h3{font-size:14px;color:var(--accent);margin:0 0 12px}
+.line{padding:2px 3px;margin:0 -3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.correction{font-size:14px;margin:7px 0;color:#862f16}
+.proof>.minor{margin:20px 0 0}
+.receipts{padding:45px 0}
+.receipts p{max-width:74ch}
+.entry{display:grid;grid-template-columns:1fr 1.6fr .85fr 2fr;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.entry strong{text-transform:capitalize}
+.entry code,#pin{font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+.entry code{color:var(--muted)}
+#pin{white-space:pre-wrap}
+pre{font-size:14px;background:var(--ink);border-radius:10px;color:white;padding:15px;overflow:auto}
+footer{border-top:1px solid var(--line)}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.sectionHead{align-items:start;flex-direction:column;gap:15px}.lede{padding:35px 0;grid-template-columns:1fr}.lede p{font-size:18px;max-width:54ch}.entry{grid-template-columns:1fr 2fr;gap:6px 14px}.answer{align-items:center}}
+@media(max-width:540px){.copies{grid-template-columns:1fr}.grid{gap:14px}.proof{margin-top:14px}header,footer{font-size:12px;gap:5px}header{padding:14px 0}.wordmark{font-size:18px;gap:6px}h1{font-size:clamp(40px,11.2vw,58px)}.lede{padding:28px 0;gap:18px}.entry{font-size:14px}.entry code{font-size:12px}.toggle{font-size:14px}.answer{align-items:start;flex-direction:column;padding:23px 0 15px}select{font-size:14px}.panel{padding:18px}.copies>div{padding:14px}.sectionHead p,#basis,.receipts p{font-size:15px}#key{max-width:100%}}
+@media print{.wrap{width:100%}section,.panel,.copies>div{break-inside:avoid}.lede{padding:18px 0}.result{print-color-adjust:exact}.toggle,#minute,#stops,details{display:none}h1{font-size:45px}body{background:white;font-size:14px}}
+</style>
+</head><body>
+<header class="wrap"><div class="wordmark"><svg width="35" height="35" viewBox="0 0 40 40" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 28a15 15 0 0130 0H5Zm-2 5h34M20 7v6m-4-7h8m-13 17 3-3"/></svg>Checkout Desk</div><span>Knolo &nbsp; / &nbsp; Case study 01</span></header>
+<main class="wrap">
+ <section class="lede">
+  <div><div class="eyebrow">A multilingual front desk</div><h1>“Could we stay<br>until <i>13:00?</i>”</h1></div>
+  <div><p>Three stays share the same booking code. Pick a moment in the shift to see what staff can actually promise.</p>
+   <small>Fictional training records · All times UTC+09:00</small></div>
+ </section>
+ <section class="grid">
+  <div class="panel controls">
+   <div class="sub"><b>01</b><h2>Find the right stay</h2></div>
+   <label class="field">Booking · B7
+    <select id="booking"><option value="0">Alder Court · 1 March 2027</option><option value="1">Birch House · 1 March 2027</option><option value="2">Alder Court · 28 February 2027</option></select>
+   </label>
+   <div class="moment"><label for="minute" id="day">Review instant</label><output for="minute" id="clock">09:20</output></div>
+   <input id="minute" type="range" min="0" max="61" step="1" value="5" aria-labelledby="day">
+   <div id="stops"></div>
+   <div id="summary" aria-live="polite"></div>
+  </div>
+  <div class="panel result">
+   <div class="sub"><b>02</b><h2>Resolve the departure</h2></div>
+   <div class="answer" aria-live="polite"><div><span class="caps" id="hotel"></span><div id="promise"></div></div><div id="key"></div></div>
+   <p id="basis"></p>
+   <div id="ledger"></div>
+   <details><summary>Why other entries were set aside</summary><ul id="explain"></ul></details>
+  </div>
+ </section>
+ <section class="proof panel">
+ <div class="sectionHead"><div><div class="sub"><b>03</b><h2>Check the guest copies</h2></div><p>Try a stale time in Japanese and a different key location in Chinese. The retrieved sources stay the same.</p></div>
+  <label class="toggle"><input type="checkbox" id="switch">Mix in two incorrect lines</label>
+ </div>
+ <div id="diff" role="status"></div>
+ <div class="copies" id="copies"></div>
+ <p class="minor">This check compares fixed templates line by line. A paraphrase also needs a human review. No message is sent.</p>
+ </section>
+ <section class="receipts">
+  <div class="sub"><b>04</b><h2>Follow the sources</h2></div>
+  <p>Knolo verified four lookups against a pinned local image when this page was built. The desk rules make the decision. A receipt can verify the retrieval even if a translated sentence is wrong.</p>
+  <div id="proofs"></div>
+  <details><summary>Image pin and local replay</summary><p class="minor">This standalone page uses the embedded example. For live verification in a clean checkout of the repository, install the locked packages and run the checks below. They use local files and stdio.</p>
+   <pre>npm ci --ignore-scripts
+npm test
+npm run review
+npm run replay</pre><div id="pin"></div>
+  </details>
+ </section>
+<details id="license"><summary>License</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details>
+</main>
+<footer class="wrap"><span>Checkout Desk · <a href="#license" style="color:inherit">Apache-2.0</a></span><span>Original synthetic exercise built with OpenAI Codex.</span></footer>
+<noscript>Enable JavaScript to explore the local simulation.</noscript>
+<script type="module">const fixture={"book":{"calendar":{"topic":"calendar","rows":[["AC7","ALDER","2027-02-01","2027-03-01","11:00","box","13:00"],["AC8","ALDER","2027-03-01","2027-04-01","10:30","desk","13:00"],["BH2","BIRCH","2027-02-01","2027-04-01","11:30","table","14:00"]]},"extensions":{"topic":"extensions","grant":"approved","revert":"revoked","passive":["requested","declined"]},"cards":{"topic":"cards","locations":["box","desk","table"],"phrases":[["ko","퇴실은 {time}까지입니다.","열쇠는 반납함에 넣어 주세요.","열쇠는 프런트에 맡겨 주세요.","열쇠는 객실 탁자에 두세요."],["en","Your check-out time is {time}.","Drop the key in the return box.","Hand the key to reception.","Leave the key on the table in your room."],["ja","チェックアウトは{time}までです。","鍵は返却ボックスにお入れください。","鍵はフロントへお返しください。","鍵はお部屋のテーブルに置いてください。"],["zh","请于{time}前退房。","请把钥匙放进归还箱。","请把钥匙交给前台。","请把钥匙放在房间里的桌上。"]]},"journal":{"topic":"journal","through":"2027-03-01T10:15+09:00","bookings":[["B7","ALDER","2027-03-01"],["B7","BIRCH","2027-03-01"],["B7","ALDER","2027-02-28"]],"events":[["E5","B7","ALDER","2027-03-01","2027-03-01T09:30+09:00","revoked",null],["E2","B7","ALDER","2027-03-01","2027-02-28T23:55+09:00","requested","13:00"],["E4","B7","ALDER","2027-03-01","2027-03-01T09:25+09:00","declined","13:00"],["E1","B7","ALDER","2027-02-28","2027-02-28T08:03+09:00","approved","13:00"],["E3","B7","ALDER","2027-03-01","2027-03-01T09:20+09:00","approved","12:30"],["E6","B7","BIRCH","2027-03-01","2027-03-01T09:18+09:00","approved","13:00"]]}},"trace":[{"topic":"calendar","query":"퇴실시각표","receiptId":"qr_6f6b92c23a104e0b86cf3dc8","objectId":"sha256-b21536fb768a43e1b53e50c86abcde11166458a44850fe323970d61ec9e8c67c","bundleSha256":"sha256-eb758b85d20b59aed2613ead54fab172cd49470e2d53c7327967a75161fd1dd7","bytes":1012},{"topic":"extensions","query":"\"extension decisions\"","receiptId":"qr_cbf492af0cb74dba917af0bc","objectId":"sha256-459a4eec2332abfd139626f0a7b398587716ed77d1c16cc9fffd3dd0c748fde7","bundleSha256":"sha256-00fa6384ef5c804e29280ef5de5df0968e47aa53af50889c6e98bfb4795d5c4d","bytes":1144},{"topic":"cards","query":"鍵の返却場所","receiptId":"qr_dab85c411e834ccdb65de18e","objectId":"sha256-5b2934bcf1657201c134bccc8ff5691d69233125ec143f440628b75dfa7fa2af","bundleSha256":"sha256-ea1e8f8a27688721ef9f460fdca15cefef5727db966f4b259808cfb70022dcdd","bytes":1225},{"topic":"journal","query":"退房时间变更记录","receiptId":"qr_48a935d7e11941debcda7b65","objectId":"sha256-58adfd940bf211d09baf742a4ecf5bcd67e6038fe745a56d1f6f2ed7f5a8d674","bundleSha256":"sha256-b5ab3957d28a80268135883ba4d5582410aa0840766592220f8722e5f75ccf0c","bytes":1269}],"pin":{"sha256":"cc3f04a7c2c16eb5ea6a69fb38f0c19363847ddd3285a895d905459bcd6be455","stateRoot":"sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b"}};
+// Offset is fixed by the fictional handbook. Deliberately avoid the host time zone.
+const clockOK=t=>typeof t==='string'&&/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(t);
+function dateOK(s){
+ if(typeof s!=='string'||!/^20\d\d-\d\d-\d\d$/.test(s))return false;
+ const d=new Date(s+'T00:00:00Z');
+ return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;
+}
+function stampOK(s){
+ return typeof s==='string'&&s.length===22&&dateOK(s.slice(0,10))&&s[10]==='T'&&clockOK(s.slice(11,16))&&s.slice(16)==='+09:00';
+}
+const stamp=(day,time)=>day+'T'+time+'+09:00';
+const supported=['ko','en','ja','zh'];
+function gapInMinutes(granted,base){
+ const minutes=s=>Number(s.slice(0,2))*60+Number(s.slice(3));
+ return minutes(granted)-minutes(base);
+}
+
+
+
+const hold=(reason,ids=[])=>({status:'hold',reason,ids:[...ids].sort(),cards:{}});
+const tuple=(row,n)=>Array.isArray(row)&&row.length===n;
+const keyMatch=(row,c)=>row[0]===c.label&&row[1]===c.property&&row[2]===c.departure;
+const id=x=>typeof x==='string'&&/^[A-Z][A-Z0-9-]{0,30}$/.test(x);
+const words=x=>typeof x==='string'&&x.trim().length>0&&!/[\r\n]/.test(x);
+const distinct=values=>new Set(values).size===values.length;
+
+function render(templates,time,place){
+ const {locations,phrases}=templates;
+ if(!tuple(locations,3)||!tuple(phrases,4)||!distinct(locations)||
+    !['desk','box','table'].every(k=>locations.includes(k)))return;
+ if(!locations.includes(place))return;
+ const cards={};
+ for(const row of phrases){
+  if(!tuple(row,5)||!row.every(words))return;
+  const [lang,first,...directions]=row;
+  if(!supported.includes(lang)||Object.hasOwn(cards,lang))return;
+  if(first.split('{time}').length!==2||!distinct(directions))return;
+  const literal=first.replace('{time}','')+directions.join('');
+  if(/[{}]|\d{1,2}:\d{2}/u.test(literal))return;
+  cards[lang]=first.replace('{time}',time)+'\n'+directions[locations.indexOf(place)];
+ }
+ return cards;
+}
+
+// No I/O. Inputs are local fictional records from the four handbook chapters.
+function resolveDesk(book,c){
+ if(!c||!id(c.label)||!id(c.property)||!stampOK(c.at)||!dateOK(c.departure))
+  return hold('invalid-context');
+ if(!['calendar','journal','extensions','cards'].every(t=>book?.[t]?.topic===t))
+  return hold('incomplete-handbook');
+ const {calendar,journal,extensions,cards}=book;
+ if(!stampOK(journal.through)||c.at>journal.through)return hold('stale-journal');
+ if(!Array.isArray(journal.bookings)||!journal.bookings.every(r=>tuple(r,3)&&id(r[0])&&id(r[1])&&dateOK(r[2])))
+  return hold('invalid-bookings');
+ if(journal.bookings.filter(r=>keyMatch(r,c)).length!==1)return hold('booking-not-unique');
+ if(!Array.isArray(calendar.rows)||!calendar.rows.every(r=>tuple(r,7)&&id(r[0])&&id(r[1])&&dateOK(r[2])&&dateOK(r[3])&&r[2]<r[3]&&clockOK(r[4])&&clockOK(r[6])&&r[4]<=r[6])||!distinct(calendar.rows.map(r=>r[0])))
+  return hold('invalid-calendar');
+ const policies=calendar.rows.filter(r=>r[1]===c.property&&r[2]<=c.departure&&c.departure<r[3]);
+ if(policies.length!==1)return hold('calendar-not-unique',policies.map(r=>r[0]));
+ const [rule,,,,standard,location,limit]=policies[0];
+ const {grant,revert,passive}=extensions;
+ if(!words(grant)||!words(revert)||!tuple(passive,2)||!passive.every(words)||!distinct([grant,revert,...passive]))
+  return hold('invalid-event-vocabulary');
+ if(!Array.isArray(journal.events))return hold('missing-events');
+ const matches=[],ignored=[],seen=new Map();
+ for(const row of journal.events){
+  if(!tuple(row,7)||!id(row[0])||!id(row[1])||!id(row[2])||!dateOK(row[3]))return hold('invalid-event-key');
+  const [event,,,,when,action,value]=row;
+  const fingerprint=JSON.stringify(row);
+  if(seen.has(event)){
+   if(seen.get(event)!==fingerprint)return hold('id-conflict',[event]);
+   continue;
+  }
+  seen.set(event,fingerprint);
+  if(!keyMatch(row.slice(1),c)){ignored.push([event,'other-stay']);continue}
+  if(!stampOK(when))return hold('invalid-event-instant',[event]);
+  if(when>c.at){ignored.push([event,'not-yet-known']);continue}
+  if(![grant,revert,...passive].includes(action))return hold('unrecognized-event',[event]);
+  if(action===revert?value!==null:!clockOK(value))return hold('invalid-value',[event]);
+  if(passive.includes(action)){ignored.push([event,'no-change']);continue}
+  if(action===grant&&(value<=standard||value>limit))return hold('outside-window',[event]);
+  matches.push({event,when,action,value});
+ }
+ const last=matches.reduce((max,r)=>max>r.when?max:r.when,'');
+ const latest=matches.filter(r=>r.when===last),ids=latest.map(x=>x.event).sort();
+ if(new Set(latest.map(x=>x.value)).size>1)return hold('decision-conflict',ids);
+ for(const ev of matches)if(ev.when<last)ignored.push([ev.event,'superseded']);
+ const chosen=latest[0],time=chosen?.value??standard;
+ if(c.at>=stamp(c.departure,time))return hold('departure-already-due',ids);
+ const out=render(cards,time,location);
+ if(!out)return hold('invalid-phrases');
+ return {status:'draft',rule,standard,location,time,extensionMinutes:gapInMinutes(time,standard),
+  reason:chosen?.action??'standard',ids,ignored:ignored.sort(([a],[b])=>a<b?-1:a>b?1:0),cards:out};
+}
+
+// A strict check for this fixed template contract. Paraphrases go to a person.
+function compareCards(expected,actual){
+ if(expected.status!=='draft')return {status:'hold',reason:expected.reason,issues:[]};
+ if(!actual||typeof actual!=='object'||Array.isArray(actual))return {status:'hold',reason:'missing-cards',issues:[]};
+ const issues=[];
+ for(const lang of supported){
+  if(!Object.hasOwn(actual,lang)||typeof actual[lang]!=='string'){issues.push([lang,'missing']);continue}
+  const received=actual[lang].replaceAll('\r\n','\n').split('\n');
+  const want=expected.cards[lang].split('\n');
+  if(received.length!==2)issues.push([lang,'line-count']);
+  if(received[0]!==want[0])issues.push([lang,'departure-line']);
+  if(received[1]!==want[1])issues.push([lang,'key-line']);
+ }
+ for(const extra of Object.keys(actual))if(!supported.includes(extra))issues.push([extra,'unexpected-language']);
+ return {status:issues.length?'hold':'match',issues};
+}
+
+// The renderer inlines the same resolver that the command-line tests exercise.
+const $=name=>document.getElementById(name);
+const node=(tag,text,klass)=>{
+ const el=document.createElement(tag);
+ el.textContent=text;
+ if(klass)el.className=klass;
+ return el;
+};
+const langs={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文'};
+const properties={ALDER:'Alder Court',BIRCH:'Birch House'};
+const returns={desk:'Reception',box:'Return box',table:'Room table'};
+const reasons={
+ 'other-stay':'separate property or departure date',
+ 'not-yet-known':'recorded later than the selected time',
+ 'no-change':'a request or a refusal leaves the current decision in effect',
+ 'superseded':'replaced by a later decision'
+};
+const choices=[
+ {property:'ALDER',departure:'2027-03-01',start:555,example:5,stops:[[4,'Request'],[5,'Approval'],[10,'Refusal'],[15,'Revocation'],[61,'Past coverage']]},
+ {property:'BIRCH',departure:'2027-03-01',start:555,example:4,stops:[[2,'Before approval'],[3,'Approval'],[60,'Last minute covered'],[61,'Past coverage']]},
+ {property:'ALDER',departure:'2027-02-28',start:480,example:10,stops:[[2,'Before approval'],[3,'Approval'],[10,'Seven minutes later']]}
+];
+const pad=n=>String(n).padStart(2,'0');
+const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const mode=() => choices[Number($('booking').value)];
+function mix(a){
+ const drafts={...a.cards};
+ if(!$('switch').checked)return drafts;
+ const otherTime=a.time===a.standard?'12:30':a.standard;
+ drafts.ja=drafts.ja.replace(a.time,otherTime);
+ const {locations,phrases}=fixture.book.cards;
+ const zh=phrases.find(row=>row[0]==='zh');
+ const different=locations.findIndex(x=>x!==a.location);
+ drafts.zh=drafts.zh.split('\n')[0]+'\n'+zh[2+different];
+ return drafts;
+}
+function paintCards(a){
+ const hold=a.status!=='draft';
+ $('switch').disabled=hold;
+ if(hold)$('switch').checked=false;
+ $('copies').replaceChildren();
+ const drafts=mix(a),audit=compareCards(a,drafts);
+ $('diff').className=audit.status==='hold'?'warn':'';
+ $('diff').textContent=hold?'Hold all copies. The journal needs an update.':
+  audit.status==='hold'?'Hold the batch. Two lines need attention.':'All eight lines match the retrieved templates.';
+ if(hold)return;
+ for(const lang of supported){
+  const card=node('div',''),heading=node('h3',langs[lang]);
+  heading.lang=lang;card.append(heading);
+  for(const [i,line] of drafts[lang].split('\n').entries()){
+   const flag=audit.issues.some(([l,field])=>l===lang&&field===(i?'key-line':'departure-line'));
+   const p=node('p',line,'line'+(flag?' flag':''));
+   p.lang=lang;card.append(p);
+   if(flag){
+    const correction=node('p',i?'Check the key instruction. Use “':'Check the time. Use “','correction');
+    const correct=node('span',a.cards[lang].split('\n')[i]);correct.lang=lang;
+    correction.append(correct,'”');card.append(correction);
+   }
+  }
+  $('copies').append(card);
+ }
+}
+function paint(){
+ const choice=mode(),{property,departure,start}=choice;
+ const offset=Number($('minute').value),time=hhmm(start+offset);
+ const ctx={property,departure,label:'B7',at:stamp(departure,time)};
+ const a=resolveDesk(fixture.book,ctx);
+ $('clock').textContent=time;
+ $('minute').setAttribute('aria-valuetext',time+' local time');
+ for(const b of $('stops').children)b.setAttribute('aria-pressed',String(Number(b.value)===offset));
+ $('hotel').textContent=properties[property]+' · B7';
+ $('ledger').replaceChildren();$('explain').replaceChildren();
+ const entries=fixture.book.journal.events.filter(r=>keyMatch(r.slice(1),ctx)&&r[4]<=ctx.at).sort((x,y)=>x[4].localeCompare(y[4]));
+ const last=entries.at(-1);
+ const latest=last?last[0]+' · '+(last[4].slice(0,10)!==departure?'Previous day, ':'')+last[4].slice(11,16)+' · '+last[5]+(last[6]?' '+last[6]:''):'No decision recorded yet.';
+ $('summary').textContent='Latest entry for this stay — '+latest;
+ if(a.status==='hold'){
+  $('promise').textContent='Hold';$('key').textContent='Staff review';
+  $('basis').textContent='The journal ends at 10:15 on 1 March. Ask the desk for a newer record before preparing any guest copy.';
+  $('ledger').append(node('span',a.reason));$('explain').append(node('li','No entries were used past the stated coverage.'));
+ }else{
+  $('promise').textContent=a.time;$('key').textContent=returns[a.location];
+  const declined=last?.[5]==='declined';
+  const explanation=a.reason==='revoked'?'The extension was revoked. The standard time applies.':
+   a.reason==='approved'?(declined?'Declining a further request leaves the earlier approval in effect.':'The approval adds '+a.extensionMinutes+' minutes to the standard time.') :
+   last?.[5]==='requested'?'The guest has asked for more time. Staff have not approved a change.':'Use the standard time until an approval is recorded.';
+  $('basis').textContent=explanation;
+  for(const label of [a.rule+' · '+a.standard,...a.ids.map(x=>x+' · '+a.reason)])$('ledger').append(node('span',label));
+  for(const [event,reason] of a.ignored)$('explain').append(node('li',event+' — '+reasons[reason]));
+ }
+ paintCards(a);
+}
+function selectStay(){
+ const {stops,example}=mode();
+ $('minute').value=String(example);
+ $('stops').replaceChildren();
+ for(const [offset,name] of stops){
+  const b=node('button',name);b.type='button';b.value=String(offset);
+  b.addEventListener('click',()=>{$('minute').value=b.value;paint()});
+  $('stops').append(b);
+ }
+ paint();
+}
+for(const [index,r] of fixture.trace.entries()){
+ const item=node('div','','entry'),phrase=node('span',r.query);
+ phrase.lang=supported[index];
+ item.append(node('strong',r.topic),phrase,node('span',r.bytes+' bytes'),node('code',r.receiptId));
+ $('proofs').append(item);
+}
+$('pin').textContent='sha256  '+fixture.pin.sha256+'\nstateRoot  '+fixture.pin.stateRoot;
+$('booking').addEventListener('change',selectStay);
+$('minute').addEventListener('input',paint);
+$('switch').addEventListener('change',paint);
+selectStay();
+</script>
+</body></html>

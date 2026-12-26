@@ -1,0 +1,18 @@
+import {join} from 'node:path';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {scratch,json} from './tools.mjs';
+import {asset,prepare,collect,checkedDir} from './evidence.mjs';
+import {reportFor,printReport} from './summary.mjs';
+const temp=scratch('replay-'),candidate=join(temp,'candidate');
+const current=asset(checkedDir),rebuilt=prepare(temp,candidate);
+assert.deepEqual(rebuilt.pin,current.pin);
+assert.ok(readFileSync(current.pack).equals(readFileSync(rebuilt.pack)),'Image bytes differ');
+const {book,trace}=await collect(temp,candidate,{writeReceipts:true});
+const stable=items=>items.map(({topic,query,objectId,bytes})=>({topic,query,objectId,bytes}));
+assert.deepEqual(stable(trace),stable(json(join(checkedDir,'sources.json'))));
+const summary=reportFor(book);
+assert.deepEqual(summary,json(join(checkedDir,'decisions.json')));
+printReport(summary);
+console.log('Byte-identical rebuild. Same retrieved objects, draft texts and review decisions.');
+console.log('Fresh local receipt IDs, timestamps and bundle digests are expected.');

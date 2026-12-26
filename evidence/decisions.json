@@ -1,0 +1,335 @@
+{
+  "rows": [
+    {
+      "title": "Night before",
+      "context": {
+        "label": "B7",
+        "property": "ALDER",
+        "departure": "2027-03-01",
+        "at": "2027-02-28T23:56+09:00"
+      },
+      "answer": {
+        "status": "draft",
+        "rule": "AC8",
+        "standard": "10:30",
+        "location": "desk",
+        "time": "10:30",
+        "extensionMinutes": 0,
+        "reason": "standard",
+        "ids": [],
+        "ignored": [
+          [
+            "E1",
+            "other-stay"
+          ],
+          [
+            "E2",
+            "no-change"
+          ],
+          [
+            "E3",
+            "not-yet-known"
+          ],
+          [
+            "E4",
+            "not-yet-known"
+          ],
+          [
+            "E5",
+            "not-yet-known"
+          ],
+          [
+            "E6",
+            "other-stay"
+          ]
+        ],
+        "cards": {
+          "ko": "퇴실은 10:30까지입니다.\n열쇠는 프런트에 맡겨 주세요.",
+          "en": "Your check-out time is 10:30.\nHand the key to reception.",
+          "ja": "チェックアウトは10:30までです。\n鍵はフロントへお返しください。",
+          "zh": "请于10:30前退房。\n请把钥匙交给前台。"
+        }
+      }
+    },
+    {
+      "title": "Other property",
+      "context": {
+        "label": "B7",
+        "property": "BIRCH",
+        "departure": "2027-03-01",
+        "at": "2027-03-01T09:19+09:00"
+      },
+      "answer": {
+        "status": "draft",
+        "rule": "BH2",
+        "standard": "11:30",
+        "location": "table",
+        "time": "13:00",
+        "extensionMinutes": 90,
+        "reason": "approved",
+        "ids": [
+          "E6"
+        ],
+        "ignored": [
+          [
+            "E1",
+            "other-stay"
+          ],
+          [
+            "E2",
+            "other-stay"
+          ],
+          [
+            "E3",
+            "other-stay"
+          ],
+          [
+            "E4",
+            "other-stay"
+          ],
+          [
+            "E5",
+            "other-stay"
+          ]
+        ],
+        "cards": {
+          "ko": "퇴실은 13:00까지입니다.\n열쇠는 객실 탁자에 두세요.",
+          "en": "Your check-out time is 13:00.\nLeave the key on the table in your room.",
+          "ja": "チェックアウトは13:00までです。\n鍵はお部屋のテーブルに置いてください。",
+          "zh": "请于13:00前退房。\n请把钥匙放在房间里的桌上。"
+        }
+      }
+    },
+    {
+      "title": "Approved",
+      "context": {
+        "label": "B7",
+        "property": "ALDER",
+        "departure": "2027-03-01",
+        "at": "2027-03-01T09:20+09:00"
+      },
+      "answer": {
+        "status": "draft",
+        "rule": "AC8",
+        "standard": "10:30",
+        "location": "desk",
+        "time": "12:30",
+        "extensionMinutes": 120,
+        "reason": "approved",
+        "ids": [
+          "E3"
+        ],
+        "ignored": [
+          [
+            "E1",
+            "other-stay"
+          ],
+          [
+            "E2",
+            "no-change"
+          ],
+          [
+            "E4",
+            "not-yet-known"
+          ],
+          [
+            "E5",
+            "not-yet-known"
+          ],
+          [
+            "E6",
+            "other-stay"
+          ]
+        ],
+        "cards": {
+          "ko": "퇴실은 12:30까지입니다.\n열쇠는 프런트에 맡겨 주세요.",
+          "en": "Your check-out time is 12:30.\nHand the key to reception.",
+          "ja": "チェックアウトは12:30までです。\n鍵はフロントへお返しください。",
+          "zh": "请于12:30前退房。\n请把钥匙交给前台。"
+        }
+      }
+    },
+    {
+      "title": "Further request refused",
+      "context": {
+        "label": "B7",
+        "property": "ALDER",
+        "departure": "2027-03-01",
+        "at": "2027-03-01T09:25+09:00"
+      },
+      "answer": {
+        "status": "draft",
+        "rule": "AC8",
+        "standard": "10:30",
+        "location": "desk",
+        "time": "12:30",
+        "extensionMinutes": 120,
+        "reason": "approved",
+        "ids": [
+          "E3"
+        ],
+        "ignored": [
+          [
+            "E1",
+            "other-stay"
+          ],
+          [
+            "E2",
+            "no-change"
+          ],
+          [
+            "E4",
+            "no-change"
+          ],
+          [
+            "E5",
+            "not-yet-known"
+          ],
+          [
+            "E6",
+            "other-stay"
+          ]
+        ],
+        "cards": {
+          "ko": "퇴실은 12:30까지입니다.\n열쇠는 프런트에 맡겨 주세요.",
+          "en": "Your check-out time is 12:30.\nHand the key to reception.",
+          "ja": "チェックアウトは12:30までです。\n鍵はフロントへお返しください。",
+          "zh": "请于12:30前退房。\n请把钥匙交给前台。"
+        }
+      }
+    },
+    {
+      "title": "Revoked",
+      "context": {
+        "label": "B7",
+        "property": "ALDER",
+        "departure": "2027-03-01",
+        "at": "2027-03-01T09:30+09:00"
+      },
+      "answer": {
+        "status": "draft",
+        "rule": "AC8",
+        "standard": "10:30",
+        "location": "desk",
+        "time": "10:30",
+        "extensionMinutes": 0,
+        "reason": "revoked",
+        "ids": [
+          "E5"
+        ],
+        "ignored": [
+          [
+            "E1",
+            "other-stay"
+          ],
+          [
+            "E2",
+            "no-change"
+          ],
+          [
+            "E3",
+            "superseded"
+          ],
+          [
+            "E4",
+            "no-change"
+          ],
+          [
+            "E6",
+            "other-stay"
+          ]
+        ],
+        "cards": {
+          "ko": "퇴실은 10:30까지입니다.\n열쇠는 프런트에 맡겨 주세요.",
+          "en": "Your check-out time is 10:30.\nHand the key to reception.",
+          "ja": "チェックアウトは10:30までです。\n鍵はフロントへお返しください。",
+          "zh": "请于10:30前退房。\n请把钥匙交给前台。"
+        }
+      }
+    },
+    {
+      "title": "Previous departure",
+      "context": {
+        "label": "B7",
+        "property": "ALDER",
+        "departure": "2027-02-28",
+        "at": "2027-02-28T08:10+09:00"
+      },
+      "answer": {
+        "status": "draft",
+        "rule": "AC7",
+        "standard": "11:00",
+        "location": "box",
+        "time": "13:00",
+        "extensionMinutes": 120,
+        "reason": "approved",
+        "ids": [
+          "E1"
+        ],
+        "ignored": [
+          [
+            "E2",
+            "other-stay"
+          ],
+          [
+            "E3",
+            "other-stay"
+          ],
+          [
+            "E4",
+            "other-stay"
+          ],
+          [
+            "E5",
+            "other-stay"
+          ],
+          [
+            "E6",
+            "other-stay"
+          ]
+        ],
+        "cards": {
+          "ko": "퇴실은 13:00까지입니다.\n열쇠는 반납함에 넣어 주세요.",
+          "en": "Your check-out time is 13:00.\nDrop the key in the return box.",
+          "ja": "チェックアウトは13:00までです。\n鍵は返却ボックスにお入れください。",
+          "zh": "请于13:00前退房。\n请把钥匙放进归还箱。"
+        }
+      }
+    },
+    {
+      "title": "Beyond journal coverage",
+      "context": {
+        "label": "B7",
+        "property": "ALDER",
+        "departure": "2027-03-01",
+        "at": "2027-03-01T10:16+09:00"
+      },
+      "answer": {
+        "status": "hold",
+        "reason": "stale-journal",
+        "ids": [],
+        "cards": {}
+      }
+    }
+  ],
+  "audit": {
+    "asOf": "2027-03-01T09:20+09:00",
+    "copy": {
+      "ko": "퇴실은 12:30까지입니다.\n열쇠는 프런트에 맡겨 주세요.",
+      "en": "Your check-out time is 12:30.\nHand the key to reception.",
+      "ja": "チェックアウトは10:30までです。\n鍵はフロントへお返しください。",
+      "zh": "请于12:30前退房。\n请把钥匙放进归还箱。"
+    },
+    "status": "hold",
+    "issues": [
+      [
+        "ja",
+        "departure-line"
+      ],
+      [
+        "zh",
+        "key-line"
+      ]
+    ]
+  }
+}

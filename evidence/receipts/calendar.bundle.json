@@ -1,0 +1,99 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "cc3f04a7c2c16eb5ea6a69fb38f0c19363847ddd3285a895d905459bcd6be455",
+    "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": null,
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_6f6b92c23a104e0b86cf3dc8",
+    "createdAt": "2026-12-26T17:39:17.921Z",
+    "imageId": "handbook",
+    "byteSha256": "cc3f04a7c2c16eb5ea6a69fb38f0c19363847ddd3285a895d905459bcd6be455",
+    "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b",
+    "caller": {
+      "agentId": "desk",
+      "sessionId": "checkout-desk"
+    },
+    "query": "퇴실시각표",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 38,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "퇴실시각표",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-7acbb1ca8e16af38a0da191b4ef398ae06a2ab8fcbaa2723a9be666089c59703",
+      "hits": [
+        {
+          "objectId": "sha256-b21536fb768a43e1b53e50c86abcde11166458a44850fe323970d61ec9e8c67c",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-0ad4a2509582c53838d8b154756275a4a2357d88cc2308108007e1f83ee36c25"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-7acbb1ca8e16af38a0da191b4ef398ae06a2ab8fcbaa2723a9be666089c59703",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-b21536fb768a43e1b53e50c86abcde11166458a44850fe323970d61ec9e8c67c",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-ec15055a23b5c383f8e35341efdd3781e2bb586f97ecc2ab67b2ed289e5f09de"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-b21536fb768a43e1b53e50c86abcde11166458a44850fe323970d61ec9e8c67c",
+        "start": 0,
+        "end": 1012
+      }
+    ],
+    "recordDigest": "sha256-e6470dfc717c7563f01c67940614e35b52e264a53fa4d4c5ee435dfc385f0f56"
+  }
+}

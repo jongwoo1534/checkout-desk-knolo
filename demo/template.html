@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Checkout Desk · Which time can you promise?</title>
+<meta name="description" content="An interactive Knolo desk exercise. Test a late checkout request against a dated policy and four localized drafts.">
+<style>/*STYLE*/</style>
+</head><body>
+<header class="wrap"><div class="wordmark"><svg width="35" height="35" viewBox="0 0 40 40" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 28a15 15 0 0130 0H5Zm-2 5h34M20 7v6m-4-7h8m-13 17 3-3"/></svg>Checkout Desk</div><span>Knolo &nbsp; / &nbsp; Case study 01</span></header>
+<main class="wrap">
+ <section class="lede">
+  <div><div class="eyebrow">A multilingual front desk</div><h1>“Could we stay<br>until <i>13:00?</i>”</h1></div>
+  <div><p>Three stays share the same booking code. Pick a moment in the shift to see what staff can actually promise.</p>
+   <small>Fictional training records · All times UTC+09:00</small></div>
+ </section>
+ <section class="grid">
+  <div class="panel controls">
+   <div class="sub"><b>01</b><h2>Find the right stay</h2></div>
+   <label class="field">Booking · B7
+    <select id="booking"><option value="0">Alder Court · 1 March 2027</option><option value="1">Birch House · 1 March 2027</option><option value="2">Alder Court · 28 February 2027</option></select>
+   </label>
+   <div class="moment"><label for="minute" id="day">Review instant</label><output for="minute" id="clock">09:20</output></div>
+   <input id="minute" type="range" min="0" max="61" step="1" value="5" aria-labelledby="day">
+   <div id="stops"></div>
+   <div id="summary" aria-live="polite"></div>
+  </div>
+  <div class="panel result">
+   <div class="sub"><b>02</b><h2>Resolve the departure</h2></div>
+   <div class="answer" aria-live="polite"><div><span class="caps" id="hotel"></span><div id="promise"></div></div><div id="key"></div></div>
+   <p id="basis"></p>
+   <div id="ledger"></div>
+   <details><summary>Why other entries were set aside</summary><ul id="explain"></ul></details>
+  </div>
+ </section>
+ <section class="proof panel">
+ <div class="sectionHead"><div><div class="sub"><b>03</b><h2>Check the guest copies</h2></div><p>Try a stale time in Japanese and a different key location in Chinese. The retrieved sources stay the same.</p></div>
+  <label class="toggle"><input type="checkbox" id="switch">Mix in two incorrect lines</label>
+ </div>
+ <div id="diff" role="status"></div>
+ <div class="copies" id="copies"></div>
+ <p class="minor">This check compares fixed templates line by line. A paraphrase also needs a human review. No message is sent.</p>
+ </section>
+ <section class="receipts">
+  <div class="sub"><b>04</b><h2>Follow the sources</h2></div>
+  <p>Knolo verified four lookups against a pinned local image when this page was built. The desk rules make the decision. A receipt can verify the retrieval even if a translated sentence is wrong.</p>
+  <div id="proofs"></div>
+  <details><summary>Image pin and local replay</summary><p class="minor">This standalone page uses the embedded example. For live verification in a clean checkout of the repository, install the locked packages and run the checks below. They use local files and stdio.</p>
+   <pre>npm ci --ignore-scripts
+npm test
+npm run review
+npm run replay</pre><div id="pin"></div>
+  </details>
+ </section>
+<details id="license"><summary>License</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">/*LICENSE*/</pre></details>
+</main>
+<footer class="wrap"><span>Checkout Desk · <a href="#license" style="color:inherit">Apache-2.0</a></span><span>Original synthetic exercise built with OpenAI Codex.</span></footer>
+<noscript>Enable JavaScript to explore the local simulation.</noscript>
+<script type="module">/*SCRIPT*/</script>
+</body></html>

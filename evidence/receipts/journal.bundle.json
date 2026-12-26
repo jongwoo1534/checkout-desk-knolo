@@ -1,0 +1,99 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "cc3f04a7c2c16eb5ea6a69fb38f0c19363847ddd3285a895d905459bcd6be455",
+    "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": null,
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_48a935d7e11941debcda7b65",
+    "createdAt": "2026-12-26T17:39:24.504Z",
+    "imageId": "handbook",
+    "byteSha256": "cc3f04a7c2c16eb5ea6a69fb38f0c19363847ddd3285a895d905459bcd6be455",
+    "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b",
+    "caller": {
+      "agentId": "desk",
+      "sessionId": "checkout-desk"
+    },
+    "query": "退房时间变更记录",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 12,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "退房时间变更记录",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-511115672934045a3683a4154a5a607c9473802a5c0665703b7d81b3cad84c3b",
+      "hits": [
+        {
+          "objectId": "sha256-58adfd940bf211d09baf742a4ecf5bcd67e6038fe745a56d1f6f2ed7f5a8d674",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-d762643d684c2655e694bc337656d03edf600c17a8a8e519ed793d9f330451ff"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-511115672934045a3683a4154a5a607c9473802a5c0665703b7d81b3cad84c3b",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-58adfd940bf211d09baf742a4ecf5bcd67e6038fe745a56d1f6f2ed7f5a8d674",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-7651d39521e3b0eae70fcccd2e41074b9bf2a9ed8b1ec8d2da1c33191ff4d1b3"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-58adfd940bf211d09baf742a4ecf5bcd67e6038fe745a56d1f6f2ed7f5a8d674",
+        "start": 0,
+        "end": 1269
+      }
+    ],
+    "recordDigest": "sha256-eec9b5a43b5ca431b791600021f6ec97676ac6d29fdef51051ac86c25ab572d3"
+  }
+}

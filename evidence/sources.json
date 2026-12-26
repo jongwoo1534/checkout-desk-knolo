@@ -1,0 +1,34 @@
+[
+  {
+    "topic": "calendar",
+    "query": "퇴실시각표",
+    "receiptId": "qr_6f6b92c23a104e0b86cf3dc8",
+    "objectId": "sha256-b21536fb768a43e1b53e50c86abcde11166458a44850fe323970d61ec9e8c67c",
+    "bundleSha256": "sha256-eb758b85d20b59aed2613ead54fab172cd49470e2d53c7327967a75161fd1dd7",
+    "bytes": 1012
+  },
+  {
+    "topic": "extensions",
+    "query": "\"extension decisions\"",
+    "receiptId": "qr_cbf492af0cb74dba917af0bc",
+    "objectId": "sha256-459a4eec2332abfd139626f0a7b398587716ed77d1c16cc9fffd3dd0c748fde7",
+    "bundleSha256": "sha256-00fa6384ef5c804e29280ef5de5df0968e47aa53af50889c6e98bfb4795d5c4d",
+    "bytes": 1144
+  },
+  {
+    "topic": "cards",
+    "query": "鍵の返却場所",
+    "receiptId": "qr_dab85c411e834ccdb65de18e",
+    "objectId": "sha256-5b2934bcf1657201c134bccc8ff5691d69233125ec143f440628b75dfa7fa2af",
+    "bundleSha256": "sha256-ea1e8f8a27688721ef9f460fdca15cefef5727db966f4b259808cfb70022dcdd",
+    "bytes": 1225
+  },
+  {
+    "topic": "journal",
+    "query": "退房时间变更记录",
+    "receiptId": "qr_48a935d7e11941debcda7b65",
+    "objectId": "sha256-58adfd940bf211d09baf742a4ecf5bcd67e6038fe745a56d1f6f2ed7f5a8d674",
+    "bundleSha256": "sha256-b5ab3957d28a80268135883ba4d5582410aa0840766592220f8722e5f75ccf0c",
+    "bytes": 1269
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "context": {
+    "label": "B7",
+    "property": "ALDER",
+    "departure": "2027-03-01",
+    "at": "2027-03-01T09:20+09:00"
+  },
+  "cards": {
+    "ko": "퇴실은 12:30까지입니다.\n열쇠는 프런트에 맡겨 주세요.",
+    "en": "Your check-out time is 12:30.\nHand the key to reception.",
+    "ja": "チェックアウトは10:30までです。\n鍵はフロントへお返しください。",
+    "zh": "请于12:30前退房。\n请把钥匙放进归还箱。"
+  }
+}
