@@ -15,7 +15,8 @@
     "build": "node scripts/build.mjs",
     "desk": "node scripts/desk.mjs",
     "demo": "node scripts/render-demo.mjs",
-    "variation": "node scripts/variation.mjs"
+    "variation": "node scripts/variation.mjs",
+    "batch": "node scripts/batch.mjs"
   },
   "devDependencies": {
     "@knolo/box": "0.1.2",

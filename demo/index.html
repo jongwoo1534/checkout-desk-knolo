@@ -73,9 +73,27 @@ ul{margin:10px 0;padding-left:18px}
 #pin{white-space:pre-wrap}
 pre{font-size:14px;background:var(--ink);border-radius:10px;color:white;padding:15px;overflow:auto}
 footer{border-top:1px solid var(--line)}
+#why{border-top:1px solid var(--line);padding-top:15px}
+#why>summary{font-size:16px;color:var(--accent)}
+#why[open]>summary{margin-bottom:18px}
+.fieldpick{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:12px}
+.fieldpick label{font-weight:600}
+.fieldpick select{min-width:0;font-size:15px}
+#traceLabel{margin:16px 0 3px}
+#expected{font-size:19px;font-weight:650;margin:0 0 13px;overflow-wrap:anywhere}
+.traceButton{margin-top:8px;background:transparent;color:var(--accent);border-color:currentColor;font-weight:600}
+.steps{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.steps button{min-height:40px;font-weight:500}
+#field{background:var(--ink);padding:18px;border-radius:12px;color:#fffefa;margin:14px 0 10px;overflow-wrap:anywhere}
+#tokenName{font:600 14px/1.5 var(--mono);color:#b8e7dc}
+#excerpt{margin:13px 0 18px;white-space:pre-wrap;font:15px/1.7 var(--mono);color:#c2d9d1}
+#excerpt mark{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:middle;line-height:1.42;font-weight:700;color:var(--ink);background:#fbdf9c;padding:3px 0}
+.fieldstamp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 18px;color:#dce8e3}
+.fieldstamp code{min-width:0;font:13px/1.5 var(--mono)}
+@media(max-width:470px){.fieldpick{grid-template-columns:1fr;gap:8px}.steps button{font-size:13px;padding:6px 10px}#field{padding:14px}}
 @media(max-width:840px){.grid{grid-template-columns:1fr}.sectionHead{align-items:start;flex-direction:column;gap:15px}.lede{padding:35px 0;grid-template-columns:1fr}.lede p{font-size:18px;max-width:54ch}.entry{grid-template-columns:1fr 2fr;gap:6px 14px}.answer{align-items:center}}
 @media(max-width:540px){.copies{grid-template-columns:1fr}.grid{gap:14px}.proof{margin-top:14px}header,footer{font-size:12px;gap:5px}header{padding:14px 0}.wordmark{font-size:18px;gap:6px}h1{font-size:clamp(40px,11.2vw,58px)}.lede{padding:28px 0;gap:18px}.entry{font-size:14px}.entry code{font-size:12px}.toggle{font-size:14px}.answer{align-items:start;flex-direction:column;padding:23px 0 15px}select{font-size:14px}.panel{padding:18px}.copies>div{padding:14px}.sectionHead p,#basis,.receipts p{font-size:15px}#key{max-width:100%}}
-@media print{.wrap{width:100%}section,.panel,.copies>div{break-inside:avoid}.lede{padding:18px 0}.result{print-color-adjust:exact}.toggle,#minute,#stops,details{display:none}h1{font-size:45px}body{background:white;font-size:14px}}
+@media print{.wrap{width:100%}section,.panel,.copies>div{break-inside:avoid}.lede{padding:18px 0}.result{print-color-adjust:exact}.toggle,#minute,#stops,details,.traceButton{display:none}h1{font-size:45px}body{background:white;font-size:14px}}
 </style>
 </head><body>
 <header class="wrap"><div class="wordmark"><svg width="35" height="35" viewBox="0 0 40 40" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 28a15 15 0 0130 0H5Zm-2 5h34M20 7v6m-4-7h8m-13 17 3-3"/></svg>Checkout Desk</div><span>Knolo &nbsp; / &nbsp; Case study 01</span></header>
@@ -111,6 +129,22 @@ footer{border-top:1px solid var(--line)}
  <div id="diff" role="status"></div>
  <div class="copies" id="copies"></div>
  <p class="minor">This check compares fixed templates line by line. A paraphrase also needs a human review. No message is sent.</p>
+ <details id="why">
+  <summary>Trace a line to its source bytes</summary>
+  <div class="fieldpick">
+   <label>Language<select id="locale"><option value="ko">한국어</option><option value="en">English</option><option value="ja" selected>日本語</option><option value="zh">简体中文</option></select></label>
+   <label>Guest line<select id="line"><option value="departure">Departure time</option><option value="key">Key return</option></select></label>
+  </div>
+  <p class="minor" id="traceLabel">Expected line</p>
+  <p id="expected"></p>
+  <div class="steps" id="steps" role="group" aria-label="Source fields"></div>
+  <div id="field" aria-live="polite" aria-atomic="true">
+   <span id="tokenName"></span>
+   <div id="excerpt"></div>
+   <div class="fieldstamp"><code id="interval"></code><code id="receipt"></code></div>
+  </div>
+  <p class="minor">Highlighted text is the exact JSON value inside a retrieved object. Offsets count UTF-8 bytes from zero and exclude the end. Knolo covers the object. This app selects and interprets the fields.</p>
+ </details>
  </section>
  <section class="receipts">
   <div class="sub"><b>04</b><h2>Follow the sources</h2></div>
@@ -120,7 +154,8 @@ footer{border-top:1px solid var(--line)}
    <pre>npm ci --ignore-scripts
 npm test
 npm run review
-npm run replay</pre><div id="pin"></div>
+npm run replay
+node scripts/batch.mjs examples/shift.json</pre><div id="pin"></div>
   </details>
  </section>
 <details id="license"><summary>License</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">
@@ -329,7 +364,7 @@ npm run replay</pre><div id="pin"></div>
 </main>
 <footer class="wrap"><span>Checkout Desk · <a href="#license" style="color:inherit">Apache-2.0</a></span><span>Original synthetic exercise built with OpenAI Codex.</span></footer>
 <noscript>Enable JavaScript to explore the local simulation.</noscript>
-<script type="module">const fixture={"book":{"calendar":{"topic":"calendar","rows":[["AC7","ALDER","2027-02-01","2027-03-01","11:00","box","13:00"],["AC8","ALDER","2027-03-01","2027-04-01","10:30","desk","13:00"],["BH2","BIRCH","2027-02-01","2027-04-01","11:30","table","14:00"]]},"extensions":{"topic":"extensions","grant":"approved","revert":"revoked","passive":["requested","declined"]},"cards":{"topic":"cards","locations":["box","desk","table"],"phrases":[["ko","퇴실은 {time}까지입니다.","열쇠는 반납함에 넣어 주세요.","열쇠는 프런트에 맡겨 주세요.","열쇠는 객실 탁자에 두세요."],["en","Your check-out time is {time}.","Drop the key in the return box.","Hand the key to reception.","Leave the key on the table in your room."],["ja","チェックアウトは{time}までです。","鍵は返却ボックスにお入れください。","鍵はフロントへお返しください。","鍵はお部屋のテーブルに置いてください。"],["zh","请于{time}前退房。","请把钥匙放进归还箱。","请把钥匙交给前台。","请把钥匙放在房间里的桌上。"]]},"journal":{"topic":"journal","through":"2027-03-01T10:15+09:00","bookings":[["B7","ALDER","2027-03-01"],["B7","BIRCH","2027-03-01"],["B7","ALDER","2027-02-28"]],"events":[["E5","B7","ALDER","2027-03-01","2027-03-01T09:30+09:00","revoked",null],["E2","B7","ALDER","2027-03-01","2027-02-28T23:55+09:00","requested","13:00"],["E4","B7","ALDER","2027-03-01","2027-03-01T09:25+09:00","declined","13:00"],["E1","B7","ALDER","2027-02-28","2027-02-28T08:03+09:00","approved","13:00"],["E3","B7","ALDER","2027-03-01","2027-03-01T09:20+09:00","approved","12:30"],["E6","B7","BIRCH","2027-03-01","2027-03-01T09:18+09:00","approved","13:00"]]}},"trace":[{"topic":"calendar","query":"퇴실시각표","receiptId":"qr_6f6b92c23a104e0b86cf3dc8","objectId":"sha256-b21536fb768a43e1b53e50c86abcde11166458a44850fe323970d61ec9e8c67c","bundleSha256":"sha256-eb758b85d20b59aed2613ead54fab172cd49470e2d53c7327967a75161fd1dd7","bytes":1012},{"topic":"extensions","query":"\"extension decisions\"","receiptId":"qr_cbf492af0cb74dba917af0bc","objectId":"sha256-459a4eec2332abfd139626f0a7b398587716ed77d1c16cc9fffd3dd0c748fde7","bundleSha256":"sha256-00fa6384ef5c804e29280ef5de5df0968e47aa53af50889c6e98bfb4795d5c4d","bytes":1144},{"topic":"cards","query":"鍵の返却場所","receiptId":"qr_dab85c411e834ccdb65de18e","objectId":"sha256-5b2934bcf1657201c134bccc8ff5691d69233125ec143f440628b75dfa7fa2af","bundleSha256":"sha256-ea1e8f8a27688721ef9f460fdca15cefef5727db966f4b259808cfb70022dcdd","bytes":1225},{"topic":"journal","query":"退房时间变更记录","receiptId":"qr_48a935d7e11941debcda7b65","objectId":"sha256-58adfd940bf211d09baf742a4ecf5bcd67e6038fe745a56d1f6f2ed7f5a8d674","bundleSha256":"sha256-b5ab3957d28a80268135883ba4d5582410aa0840766592220f8722e5f75ccf0c","bytes":1269}],"pin":{"sha256":"cc3f04a7c2c16eb5ea6a69fb38f0c19363847ddd3285a895d905459bcd6be455","stateRoot":"sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b"}};
+<script type="module">const fixture={"book":{"calendar":{"topic":"calendar","rows":[["AC7","ALDER","2027-02-01","2027-03-01","11:00","box","13:00"],["AC8","ALDER","2027-03-01","2027-04-01","10:30","desk","13:00"],["BH2","BIRCH","2027-02-01","2027-04-01","11:30","table","14:00"]]},"extensions":{"topic":"extensions","grant":"approved","revert":"revoked","passive":["requested","declined"]},"cards":{"topic":"cards","locations":["box","desk","table"],"phrases":[["ko","퇴실은 {time}까지입니다.","열쇠는 반납함에 넣어 주세요.","열쇠는 프런트에 맡겨 주세요.","열쇠는 객실 탁자에 두세요."],["en","Your check-out time is {time}.","Drop the key in the return box.","Hand the key to reception.","Leave the key on the table in your room."],["ja","チェックアウトは{time}までです。","鍵は返却ボックスにお入れください。","鍵はフロントへお返しください。","鍵はお部屋のテーブルに置いてください。"],["zh","请于{time}前退房。","请把钥匙放进归还箱。","请把钥匙交给前台。","请把钥匙放在房间里的桌上。"]]},"journal":{"topic":"journal","through":"2027-03-01T10:15+09:00","bookings":[["B7","ALDER","2027-03-01"],["B7","BIRCH","2027-03-01"],["B7","ALDER","2027-02-28"]],"events":[["E5","B7","ALDER","2027-03-01","2027-03-01T09:30+09:00","revoked",null],["E2","B7","ALDER","2027-03-01","2027-02-28T23:55+09:00","requested","13:00"],["E4","B7","ALDER","2027-03-01","2027-03-01T09:25+09:00","declined","13:00"],["E1","B7","ALDER","2027-02-28","2027-02-28T08:03+09:00","approved","13:00"],["E3","B7","ALDER","2027-03-01","2027-03-01T09:20+09:00","approved","12:30"],["E6","B7","BIRCH","2027-03-01","2027-03-01T09:18+09:00","approved","13:00"]]}},"trace":[{"topic":"calendar","query":"퇴실시각표","receiptId":"qr_6f6b92c23a104e0b86cf3dc8","objectId":"sha256-b21536fb768a43e1b53e50c86abcde11166458a44850fe323970d61ec9e8c67c","bundleSha256":"sha256-eb758b85d20b59aed2613ead54fab172cd49470e2d53c7327967a75161fd1dd7","bytes":1012},{"topic":"extensions","query":"\"extension decisions\"","receiptId":"qr_cbf492af0cb74dba917af0bc","objectId":"sha256-459a4eec2332abfd139626f0a7b398587716ed77d1c16cc9fffd3dd0c748fde7","bundleSha256":"sha256-00fa6384ef5c804e29280ef5de5df0968e47aa53af50889c6e98bfb4795d5c4d","bytes":1144},{"topic":"cards","query":"鍵の返却場所","receiptId":"qr_dab85c411e834ccdb65de18e","objectId":"sha256-5b2934bcf1657201c134bccc8ff5691d69233125ec143f440628b75dfa7fa2af","bundleSha256":"sha256-ea1e8f8a27688721ef9f460fdca15cefef5727db966f4b259808cfb70022dcdd","bytes":1225},{"topic":"journal","query":"退房时间变更记录","receiptId":"qr_48a935d7e11941debcda7b65","objectId":"sha256-58adfd940bf211d09baf742a4ecf5bcd67e6038fe745a56d1f6f2ed7f5a8d674","bundleSha256":"sha256-b5ab3957d28a80268135883ba4d5582410aa0840766592220f8722e5f75ccf0c","bytes":1269}],"pin":{"sha256":"cc3f04a7c2c16eb5ea6a69fb38f0c19363847ddd3285a895d905459bcd6be455","stateRoot":"sha256-ca1f16e2bae08355369ee0100d5f29af35fc973485d3ce4ab53e119a58b74e7b"},"objects":{"calendar":"source: notes/calendar.md\nlocator: lines 1-10\n\nDeparture calendar | 퇴실시각표\n\nAt Alder Court the key return handoff changes on 1 March. Select a single row by property and local departure date, with the first day included and the end day excluded. The booking date, the date a guest wrote to us and the date the card is drafted do not choose this row. Birch House is a separate operation. Do not borrow another property's policy. Zero or multiple matching rows require a staff review.\n\nThe site clocks use Korea local time, UTC+09:00. A business day here is a calendar date. The last column is the latest extension the desk may authorize, never a promise that one is available.\n\nRows give rule ID, property, start, end, standard check-out, key location and latest extension.\n\nDESK {\"topic\":\"calendar\",\"rows\":[[\"AC7\",\"ALDER\",\"2027-02-01\",\"2027-03-01\",\"11:00\",\"box\",\"13:00\"],[\"AC8\",\"ALDER\",\"2027-03-01\",\"2027-04-01\",\"10:30\",\"desk\",\"13:00\"],[\"BH2\",\"BIRCH\",\"2027-02-01\",\"2027-04-01\",\"11:30\",\"table\",\"14:00\"]]}","extensions":"source: notes/extensions.md\nlocator: lines 1-10\n\nExtension decisions | 연장승인기준\n\nA guest request is a question. It does not amend the departure time. Use only events for the same booking, property and departure date, recorded at or before the stated review instant. Ignore future events and do not use the order in which rows arrived.\n\nAn approval supplies one new time. It must be strictly later than the standard time and at or before that property's limit. A revocation returns the booking to the standard time. A request or a refusal of an additional extension never cancels an existing approval. A change of departure time never changes the key return location.\n\nRead the latest decisive instant. Repeated identical outcomes there are harmless. Conflicting outcomes, unfamiliar states, malformed applicable events or approvals outside the allowed interval require a human. Never silently clamp a time. This exercise assumes the booking journal is complete as of the review instant. Missing journal coverage is a reason to stop.\n\nDESK {\"topic\":\"extensions\",\"grant\":\"approved\",\"revert\":\"revoked\",\"passive\":[\"requested\",\"declined\"]}","cards":"source: notes/cards.md\nlocator: lines 1-8\n\nReturning keys | 鍵の返却場所\n\nThe location and time must be present together. Give the same approved instruction to all four readers. Do not turn a tentative time into a guest promise. These are fixed phrases for this fictional site. A reviewer handles free text and special cases.\n\nRows give language, a time sentence with one {time} slot, then instructions for a return box, the front desk and the room table. One line per sentence.\n\nDESK {\"topic\":\"cards\",\"locations\":[\"box\",\"desk\",\"table\"],\"phrases\":[[\"ko\",\"퇴실은 {time}까지입니다.\",\"열쇠는 반납함에 넣어 주세요.\",\"열쇠는 프런트에 맡겨 주세요.\",\"열쇠는 객실 탁자에 두세요.\"],[\"en\",\"Your check-out time is {time}.\",\"Drop the key in the return box.\",\"Hand the key to reception.\",\"Leave the key on the table in your room.\"],[\"ja\",\"チェックアウトは{time}までです。\",\"鍵は返却ボックスにお入れください。\",\"鍵はフロントへお返しください。\",\"鍵はお部屋のテーブルに置いてください。\"],[\"zh\",\"请于{time}前退房。\",\"请把钥匙放进归还箱。\",\"请把钥匙交给前台。\",\"请把钥匙放在房间里的桌上。\"]]}","journal":"source: notes/journal.md\nlocator: lines 1-8\n\nTraining ledger | 退房时间变更记录\n\nThis is an invented desk exercise with no guest names or contact details. Booking labels deliberately repeat at different properties and on different departure dates. Local timestamps have minute precision and a fixed offset. Rows are out of order on purpose. The journal covers the three bookings for the full interval indicated below.\n\nBooking rows give booking label, property and departure date. The event rows give ID, booking label, property, departure date, local recording timestamp, status and proposed time. A revocation has no proposed time.\n\nDESK {\"topic\":\"journal\",\"through\":\"2027-03-01T10:15+09:00\",\"bookings\":[[\"B7\",\"ALDER\",\"2027-03-01\"],[\"B7\",\"BIRCH\",\"2027-03-01\"],[\"B7\",\"ALDER\",\"2027-02-28\"]],\"events\":[[\"E5\",\"B7\",\"ALDER\",\"2027-03-01\",\"2027-03-01T09:30+09:00\",\"revoked\",null],[\"E2\",\"B7\",\"ALDER\",\"2027-03-01\",\"2027-02-28T23:55+09:00\",\"requested\",\"13:00\"],[\"E4\",\"B7\",\"ALDER\",\"2027-03-01\",\"2027-03-01T09:25+09:00\",\"declined\",\"13:00\"],[\"E1\",\"B7\",\"ALDER\",\"2027-02-28\",\"2027-02-28T08:03+09:00\",\"approved\",\"13:00\"],[\"E3\",\"B7\",\"ALDER\",\"2027-03-01\",\"2027-03-01T09:20+09:00\",\"approved\",\"12:30\"],[\"E6\",\"B7\",\"BIRCH\",\"2027-03-01\",\"2027-03-01T09:18+09:00\",\"approved\",\"13:00\"]]}"}};
 // Offset is fixed by the fictional handbook. Deliberately avoid the host time zone.
 const clockOK=t=>typeof t==='string'&&/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(t);
 function dateOK(s){
@@ -442,6 +477,89 @@ function compareCards(expected,actual){
  return {status:issues.length?'hold':'match',issues};
 }
 
+// Index values in the actual returned object. A JS string index would be
+// wrong here: all four DESK records have a multilingual preamble.
+const utf8=new TextEncoder();
+const byteSize=text=>utf8.encode(text).length;
+const component=key=>String(key).replaceAll('~','~0').replaceAll('/','~1');
+const fieldKey=(topic,...parts)=>topic+'#/'+parts.map(component).join('/');
+
+function indexFields({objects,trace,book}){
+ const fields=new Map(),seen=new Set();
+ if(trace.length!==4)throw Error('Expected four retrieved objects');
+ for(const {topic,bytes} of trace){
+  if(!['journal','calendar','extensions','cards'].includes(topic)||seen.has(topic))throw Error('Unrecognized or duplicate chapter');
+  seen.add(topic);
+  const content=objects[topic],row=book[topic];
+  if(row.topic!==topic||!content.startsWith('source: notes/'+topic+'.md\n')||byteSize(content)!==bytes)
+   throw Error('Object mismatch for '+topic);
+  const marker='\nDESK ',first=content.indexOf(marker);
+  const line=JSON.stringify(row);
+  if(first<0||first!==content.lastIndexOf(marker)||content.slice(first+marker.length).split('\n')[0]!==line)
+   throw Error('Expected one matching compact DESK record for '+topic);
+  const start=byteSize(content.slice(0,first+marker.length));
+
+  // Walk the same compact serialization in order. Equal values in different
+  // rows must remain separate. The bounds cover a complete JSON token.
+  function visit(value,parts,offset){
+   const begin=offset;
+   if(value===null||typeof value!=='object')offset+=byteSize(JSON.stringify(value));
+   else {
+    const array=Array.isArray(value);
+    offset++; // opening bracket
+    let comma=false;
+    for(const [key,child] of Object.entries(value)){
+     if(comma)offset++;
+     comma=true;
+     if(!array)offset+=byteSize(JSON.stringify(key))+1;
+     offset=visit(child,[...parts,key],offset);
+    }
+    offset++;
+   }
+   if(parts.length)fields.set(fieldKey(topic,...parts),{start:begin,end:offset,value});
+   return offset;
+  }
+  if(visit(row,[],start)!==start+byteSize(line))throw Error('Incomplete record');
+ }
+ return fields;
+}
+
+// Resolve only the evidence actually used by a particular review.
+function decisionFields(book,context,report,reference){
+ if(report.reason==='stale-journal')return {through:reference('journal','through')};
+ if(!report.basis)return {};
+ const {ids,rule,ignored}=report.basis;
+ const {cards,calendar,journal,extensions}=book;
+ const i=calendar.rows.findIndex(r=>r[0]===rule);
+ const b=journal.bookings.findIndex(([label,property,date])=>label===context.label&&property===context.property&&date===context.departure);
+ if(i<0||b<0)throw Error('Unknown booking or rule');
+ const location=cards.locations.indexOf(calendar.rows[i][5]);
+ if(location<0)throw Error('Unknown key handoff');
+ const eventIndex=id=>journal.events.findIndex(r=>r[0]===id);
+ const scope={
+  booking:reference('journal','bookings',b),through:reference('journal','through'),
+  rule:reference('calendar','rows',i)
+ };
+ const time=[reference('calendar','rows',i,4)];
+ for(const id of ids){
+  const index=eventIndex(id),action=journal.events[index][5];
+  const grant=action===extensions.grant;
+  if(!grant&&action!==extensions.revert)throw Error('Inconsistent decision');
+  time.push(reference('journal','events',index),reference('extensions',grant?'grant':'revert'));
+  if(grant)time.push(reference('journal','events',index,6),reference('calendar','rows',i,6));
+ }
+ const passive=ignored.filter(([,why])=>why==='no-change').map(([id])=>{
+  const index=eventIndex(id),which=extensions.passive.indexOf(journal.events[index][5]);
+  return [reference('journal','events',index),reference('extensions','passive',which)];
+ });
+ const key=[reference('calendar','rows',i,5),reference('cards','locations',location)];
+ const wording=Object.fromEntries(cards.phrases.map(([lang],r)=>[lang,{
+  departure:reference('cards','phrases',r,1),
+  key:reference('cards','phrases',r,2+location)
+ }]));
+ return {scope,time:[...new Set(time)],passive,key,wording};
+}
+
 // The renderer inlines the same resolver that the command-line tests exercise.
 const $=name=>document.getElementById(name);
 const node=(tag,text,klass)=>{
@@ -478,6 +596,72 @@ function mix(a){
  drafts.zh=drafts.zh.split('\n')[0]+'\n'+zh[2+different];
  return drafts;
 }
+const positions=indexFields(fixture);
+const returned=Object.fromEntries(fixture.trace.map(row=>[row.topic,{...row,bytes:utf8.encode(fixture.objects[row.topic])}]));
+const decode=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+let current;
+function inspectField(id){
+ const {start,end,value}=positions.get(id);
+ const {bytes,receiptId}=returned[id.split('#')[0]];
+ const cut=decode(bytes.subarray(start,end));
+ if(cut!==JSON.stringify(value))throw Error('Source slice does not match');
+ const left=Array.from(decode(bytes.subarray(0,start))).slice(-32).join('');
+ const right=Array.from(decode(bytes.subarray(end))).slice(0,32).join('');
+ $('tokenName').textContent=id;
+ $('excerpt').replaceChildren('…'+left,node('mark',cut),right+(Array.from(right).length===32?'…':''));
+ $('interval').textContent='UTF-8 ['+start+', '+end+') · '+(end-start)+' bytes';
+ $('receipt').textContent=receiptId;
+ for(const button of $('steps').children)button.setAttribute('aria-pressed',String(button.value===id));
+}
+function lineProof(){
+ const {a,ctx}=current;
+ const language=$('locale').value,type=$('line').value;
+ const blocked=a.status==='hold',timeLine=type==='departure';
+ const basis=blocked?a:{basis:a},evidence=decisionFields(fixture.book,ctx,basis,fieldKey);
+ $('locale').disabled=blocked;$('line').disabled=blocked;
+ $('steps').replaceChildren();
+ const step=(name,path)=>{
+  const b=node('button',name);b.value=path;b.type='button';
+  b.addEventListener('click',()=>inspectField(path));$('steps').append(b);
+ };
+ $('traceLabel').textContent=blocked?'Review coverage':'Expected line';
+ $('expected').lang=blocked?'en':language;
+ if(blocked){
+  $('expected').textContent='No guest line. The record ends before the selected minute.';
+  step('Last covered minute',evidence.through);
+  inspectField(evidence.through);return;
+ }
+ $('expected').textContent=a.cards[language].split('\n')[Number(!timeLine)];
+ step('Booking',evidence.scope.booking);step('Policy '+a.rule,evidence.scope.rule);
+ let primary;
+ if(timeLine){
+  const [standard,decisive,verb,approved,limit]=evidence.time;
+  step('Standard '+a.standard,standard);
+  if(limit)step('Latest allowed',limit);
+  if(decisive){
+   step('Decision '+a.ids[0],decisive);step('Status rule',verb);
+  }
+  if(approved)step('Approved '+a.time,approved);
+  for(const [entry,verb] of evidence.passive){
+   const event=positions.get(entry).value;
+   step(event[0]+' '+event[5],entry);step(event[0]+' effect',verb);
+  }
+  primary=approved??decisive??standard;
+ }else{
+  step('Key location',evidence.key[0]);step('Column',evidence.key[1]);
+  primary=evidence.wording[language].key;
+ }
+ step('Wording · '+langs[language],evidence.wording[language][type]);
+ inspectField(primary);
+}
+function traceLine(lang,i){
+ $('why').open=true;
+ $('locale').value=lang;$('line').value=i?'key':'departure';lineProof();
+ $('why').querySelector('summary').focus({preventScroll:true});
+ $('why').scrollIntoView({block:'start'});
+}
+$('locale').addEventListener('change',lineProof);
+$('line').addEventListener('change',lineProof);
 function paintCards(a){
  const hold=a.status!=='draft';
  $('switch').disabled=hold;
@@ -498,7 +682,9 @@ function paintCards(a){
    if(flag){
     const correction=node('p',i?'Check the key instruction. Use “':'Check the time. Use “','correction');
     const correct=node('span',a.cards[lang].split('\n')[i]);correct.lang=lang;
-    correction.append(correct,'”');card.append(correction);
+    const show=node('button',i?'Trace key return':'Trace time','traceButton');
+    show.type='button';show.addEventListener('click',()=>traceLine(lang,i));
+    correction.append(correct,'”');card.append(correction,show);
    }
   }
   $('copies').append(card);
@@ -532,7 +718,7 @@ function paint(){
   for(const label of [a.rule+' · '+a.standard,...a.ids.map(x=>x+' · '+a.reason)])$('ledger').append(node('span',label));
   for(const [event,reason] of a.ignored)$('explain').append(node('li',event+' — '+reasons[reason]));
  }
- paintCards(a);
+ current={a,ctx};paintCards(a);lineProof();
 }
 function selectStay(){
  const {stops,example}=mode();

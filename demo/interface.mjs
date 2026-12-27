@@ -34,6 +34,72 @@ function mix(a){
  drafts.zh=drafts.zh.split('\n')[0]+'\n'+zh[2+different];
  return drafts;
 }
+const positions=indexFields(fixture);
+const returned=Object.fromEntries(fixture.trace.map(row=>[row.topic,{...row,bytes:utf8.encode(fixture.objects[row.topic])}]));
+const decode=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+let current;
+function inspectField(id){
+ const {start,end,value}=positions.get(id);
+ const {bytes,receiptId}=returned[id.split('#')[0]];
+ const cut=decode(bytes.subarray(start,end));
+ if(cut!==JSON.stringify(value))throw Error('Source slice does not match');
+ const left=Array.from(decode(bytes.subarray(0,start))).slice(-32).join('');
+ const right=Array.from(decode(bytes.subarray(end))).slice(0,32).join('');
+ $('tokenName').textContent=id;
+ $('excerpt').replaceChildren('…'+left,node('mark',cut),right+(Array.from(right).length===32?'…':''));
+ $('interval').textContent='UTF-8 ['+start+', '+end+') · '+(end-start)+' bytes';
+ $('receipt').textContent=receiptId;
+ for(const button of $('steps').children)button.setAttribute('aria-pressed',String(button.value===id));
+}
+function lineProof(){
+ const {a,ctx}=current;
+ const language=$('locale').value,type=$('line').value;
+ const blocked=a.status==='hold',timeLine=type==='departure';
+ const basis=blocked?a:{basis:a},evidence=decisionFields(fixture.book,ctx,basis,fieldKey);
+ $('locale').disabled=blocked;$('line').disabled=blocked;
+ $('steps').replaceChildren();
+ const step=(name,path)=>{
+  const b=node('button',name);b.value=path;b.type='button';
+  b.addEventListener('click',()=>inspectField(path));$('steps').append(b);
+ };
+ $('traceLabel').textContent=blocked?'Review coverage':'Expected line';
+ $('expected').lang=blocked?'en':language;
+ if(blocked){
+  $('expected').textContent='No guest line. The record ends before the selected minute.';
+  step('Last covered minute',evidence.through);
+  inspectField(evidence.through);return;
+ }
+ $('expected').textContent=a.cards[language].split('\n')[Number(!timeLine)];
+ step('Booking',evidence.scope.booking);step('Policy '+a.rule,evidence.scope.rule);
+ let primary;
+ if(timeLine){
+  const [standard,decisive,verb,approved,limit]=evidence.time;
+  step('Standard '+a.standard,standard);
+  if(limit)step('Latest allowed',limit);
+  if(decisive){
+   step('Decision '+a.ids[0],decisive);step('Status rule',verb);
+  }
+  if(approved)step('Approved '+a.time,approved);
+  for(const [entry,verb] of evidence.passive){
+   const event=positions.get(entry).value;
+   step(event[0]+' '+event[5],entry);step(event[0]+' effect',verb);
+  }
+  primary=approved??decisive??standard;
+ }else{
+  step('Key location',evidence.key[0]);step('Column',evidence.key[1]);
+  primary=evidence.wording[language].key;
+ }
+ step('Wording · '+langs[language],evidence.wording[language][type]);
+ inspectField(primary);
+}
+function traceLine(lang,i){
+ $('why').open=true;
+ $('locale').value=lang;$('line').value=i?'key':'departure';lineProof();
+ $('why').querySelector('summary').focus({preventScroll:true});
+ $('why').scrollIntoView({block:'start'});
+}
+$('locale').addEventListener('change',lineProof);
+$('line').addEventListener('change',lineProof);
 function paintCards(a){
  const hold=a.status!=='draft';
  $('switch').disabled=hold;
@@ -54,7 +120,9 @@ function paintCards(a){
    if(flag){
     const correction=node('p',i?'Check the key instruction. Use “':'Check the time. Use “','correction');
     const correct=node('span',a.cards[lang].split('\n')[i]);correct.lang=lang;
-    correction.append(correct,'”');card.append(correction);
+    const show=node('button',i?'Trace key return':'Trace time','traceButton');
+    show.type='button';show.addEventListener('click',()=>traceLine(lang,i));
+    correction.append(correct,'”');card.append(correction,show);
    }
   }
   $('copies').append(card);
@@ -88,7 +156,7 @@ function paint(){
   for(const label of [a.rule+' · '+a.standard,...a.ids.map(x=>x+' · '+a.reason)])$('ledger').append(node('span',label));
   for(const [event,reason] of a.ignored)$('explain').append(node('li',event+' — '+reasons[reason]));
  }
- paintCards(a);
+ current={a,ctx};paintCards(a);lineProof();
 }
 function selectStay(){
  const {stops,example}=mode();

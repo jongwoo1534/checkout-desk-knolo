@@ -2,7 +2,7 @@
 
 Three stays share booking code **B7**. A guest asks for 13:00. At 09:20 the desk authorizes 12:30. Five minutes later it refuses the extra half hour. Which time goes on the Japanese card, and where should the Chinese copy say to leave the key?
 
-[Try the interactive example](https://charim-menu.wanderinginn16.chatgpt.site/checkout-desk.html) or open [demo/index.html](demo/index.html) locally. Select **Refusal**, then **Mix in two incorrect lines**. All four retrieval receipts still verify. The Japanese time and Chinese key location both fail the copy check.
+[Try the interactive example](https://charim-menu.wanderinginn16.chatgpt.site/checkout-desk.html) or open [demo/index.html](demo/index.html) locally. Select **Refusal**, then **Mix in two incorrect lines**. Choose **Trace time** or **Trace key return** under a flagged line to inspect an exact source value. All four retrieval receipts still verify. The Japanese time and Chinese key location both fail the copy check.
 
 ## Reproduce it
 
@@ -33,6 +33,22 @@ Call `node scripts/desk.mjs examples/mixed.json` or pass `-` to read one JSON ob
 | [Past coverage](examples/expired.json) | `hold` with `stale-journal` and no suggested copy |
 
 A hold is a valid review result. An input parse or evidence failure exits nonzero without a decision. This teaching fixture uses a fixed UTC+09:00 offset, structured records and exact templates, so a human reviews paraphrases. The sample sends no messages and makes no reservations.
+
+## Trace several requests on one mount
+
+Run `node scripts/batch.mjs examples/shift.json` to review five points in the shift with **four lookups total**. Look for two drafts, one match and two holds. Use `-` for stdin. The command accepts a UTF-8 JSON array of 1–50 synthetic requests, up to 1 MiB in total and 16,384 characters in each compact JSON object. Malformed input or failed evidence checks produce no result on stdout. Invalid booking details in a well-formed request produce an individual hold.
+
+For the third [request](examples/shift.json), inspect `items[2].issues`. The Japanese time and Chinese key instruction point to separate fields. The final field in each list identifies the wording. The earlier fields establish the time or location. The refusal at 09:25 is in `items[2].evidence.passive`. The approval at 09:20 still governs.
+
+The shared `spans` map uses keys such as `journal#/events/4/6`. Take the object named by the journal entry of `sources`, obtain its content from `knolo_get` on the same pin, then read the field as follows.
+
+```js
+const {start, end} = batch.spans["journal#/events/4/6"];
+const raw = Buffer.from(content, "utf8").subarray(start, end);
+console.log(JSON.parse(raw.toString("utf8"))); // 12:30
+```
+
+The end is exclusive. Offsets include the source header and locator added by Knolo. The JSON Pointer after `#` is relative to the chapter’s compact `DESK` record. [The indexer](lib/fields.mjs) uses structural positions, so repeated labels or times do not select the first textual match. These are application annotations within each verified object. `npm run review` checks the slices against the actual retrieved bytes.
 
 ## Evidence
 

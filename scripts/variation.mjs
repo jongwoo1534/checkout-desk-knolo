@@ -5,6 +5,7 @@ import {scratch,json} from './tools.mjs';
 import {input} from './book.mjs';
 import {prepare,collect,checkedDir} from './evidence.mjs';
 import {resolveDesk,compareCards} from '../lib/desk.mjs';
+import {reviewBatch} from '../lib/batch.mjs';
 import {scenarios} from '../lib/scenarios.mjs';
 
 const documents=input(),temp=scratch('variation-'),where=join(temp,'candidate');
@@ -18,7 +19,13 @@ rows[i]='DESK '+JSON.stringify(data);
 documents['journal.md']=rows.join('\n');
 const {pin}=prepare(temp,where,documents);
 assert.notEqual(pin.stateRoot,json(join(checkedDir,'pin.json')).stateRoot);
-const {book}=await collect(temp,where,{writeReceipts:true,documents});
+const fixture=await collect(temp,where,{writeReceipts:true,documents});
+const {book}=fixture;
+const batch=reviewBatch(fixture,[{context:scenarios[3][1]}]);
+const field=batch.items[0].evidence.time.find(k=>batch.spans[k].value==='12:05');
+assert.ok(field?.startsWith('journal#/events/'));
+const {start,end}=batch.spans[field];
+assert.equal(Buffer.from(fixture.objects.journal).subarray(start,end).toString('utf8'),'"12:05"');
 const previous=json(join(checkedDir,'decisions.json')).rows;
 const changed=[];
 for(const [index,[title,c]] of scenarios.entries()){

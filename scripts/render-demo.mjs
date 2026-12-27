@@ -11,7 +11,7 @@ assert.deepEqual(fixture.trace,json(join(checkedDir,'sources.json')));
 assert.deepEqual(reportFor(fixture.book),json(join(checkedDir,'decisions.json')));
 const safe=JSON.stringify(fixture).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
 const inline=file=>content(file).replace(/^import .*;$/gm,'').replace(/^export /gm,'');
-const program=['const fixture='+safe+';',inline('lib/clock.mjs'),inline('lib/desk.mjs'),content('demo/interface.mjs')].join('\n');
+const program=['const fixture='+safe+';',inline('lib/clock.mjs'),inline('lib/desk.mjs'),inline('lib/fields.mjs'),content('demo/interface.mjs')].join('\n');
 assert.doesNotMatch(program,/<\/script|\bimport\s/i);
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const output=content('demo/template.html').replace('/*STYLE*/',()=>content('demo/style.css'))

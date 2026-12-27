@@ -56,7 +56,7 @@ export async function collect(temp,directory,{writeReceipts=false,documents=inpu
   const probed=await call('knolo_verify',{imageId:'handbook'});
   assert.equal(probed.results.length,1);
   assert.equal(probed.results[0].byteSha256,pin.sha256);assert.equal(probed.results[0].stateRoot,pin.stateRoot);
-  const book={},trace=[];
+  const book={},trace=[],objects={};
   for(const topic of topics){
    const query=questions[topic];
    const answer=await call('knolo_search',{query,imageIds:['handbook'],limit:5});
@@ -77,9 +77,10 @@ export async function collect(temp,directory,{writeReceipts=false,documents=inpu
    assert.equal(ref.start,0);assert.equal(ref.end,Buffer.byteLength(doc.content,'utf8'),'Incomplete byte range for '+topic);
    assert.equal(doc.content.split('\n\n').slice(1).join('\n\n').trimEnd(),documents[topic+'.md'].trimEnd(),'Returned text must match the packaged source');
    book[topic]=parseReturned(topic,doc.content);
+   objects[topic]=doc.content;
    trace.push({topic,query,receiptId:receipt.receiptId,objectId,bundleSha256:citation.bundleSha256,bytes:ref.end});
    log(topic.padEnd(12),query.padEnd(23),ref.end+' bytes',receipt.receiptId,'OK');
   }
-  return {book,trace,pin};
+  return {book,trace,pin,objects};
  });
 }
